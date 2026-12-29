@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Gym Tracker — catat latihan, pantau progres, dan bangun konsistensi.">
+  <title>Gym Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Gym Tracker beranda"><span class="brand-mark">G</span><span>GYM<span class="brand-light">TRACKER</span></span></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#workout"><span>＋</span> Catat latihan</a>
+        <a class="nav-link" href="#history"><span>◷</span> Riwayat</a>
+      </nav>
+      <div class="sidebar-note"><span class="status-dot"></span> Mode lokal aktif</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">RUANG LATIHANMU</p><h1>Dashboard</h1></div>
+        <div class="today-chip" id="todayLabel">Hari ini</div>
+      </header>
+
+      <section id="dashboard" class="section">
+        <div class="welcome-row">
+          <div><p class="eyebrow">PROGRES DIMULAI DARI KONSISTENSI</p><h2>Train smart. <span>Get stronger.</span></h2><p class="muted">Catat setiap sesi dan lihat perkembangan latihanmu.</p></div>
+          <a class="button primary" href="#workout">＋ Catat latihan</a>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><p>Total sesi</p><strong id="totalSessions">0</strong><span>Semua latihan tercatat</span></article>
+          <article class="stat-card"><p>Total volume</p><strong id="totalVolume">0 kg</strong><span>Beban × repetisi</span></article>
+          <article class="stat-card"><p>Latihan terakhir</p><strong class="stat-small" id="lastWorkout">Belum ada</strong><span id="lastWorkoutDate">Mulai sesi pertamamu</span></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">RINGKASAN</p><h3>Aktivitas terbaru</h3></div><a href="#history" class="text-link">Lihat semua →</a></div>
+            <div id="recentList" class="recent-list"><div class="empty-state"><span class="empty-icon">◷</span><strong>Belum ada aktivitas</strong><p>Latihan yang kamu simpan akan muncul di sini.</p></div></div>
+          </section>
+          <section class="panel tip-panel"><p class="eyebrow">CATATAN LATIHAN</p><h3>Progres kecil tetap progres.</h3><p class="muted">Gunakan teknik yang benar, tingkatkan beban secara bertahap, dan beri tubuh waktu untuk pulih.</p><div class="tip-line"></div><span class="tip-label">FOCUS • FORM • CONSISTENCY</span></section>
+        </div>
+      </section>
+
+      <section id="workout" class="section workout-section">
+        <div class="section-heading"><div><p class="eyebrow">WORKOUT LOG</p><h2>Catat latihan</h2><p class="muted">Simpan sesi latihan dan detail setiap set.</p></div></div>
+        <form id="workoutForm" class="panel workout-form">
+          <label for="workoutName">Nama sesi</label>
+          <input id="workoutName" name="workoutName" placeholder="Contoh: Push Day" maxlength="60" required>
+          <div class="form-divider"></div>
+          <div class="panel-heading"><div><h3>Daftar latihan</h3><p class="muted small">Masukkan beban dan repetisi untuk tiap gerakan.</p></div><button type="button" id="addExercise" class="button secondary">＋ Tambah gerakan</button></div>
+          <div id="exerciseList" class="exercise-list"></div>
+          <div class="form-footer"><span class="muted small">Data tersimpan di browser perangkat ini.</span><button class="button primary" type="submit">Simpan sesi</button></div>
+          <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="history" class="section">
+        <div class="section-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>Riwayat latihan</h2><p class="muted">Semua sesi yang pernah kamu simpan.</p></div></div>
+        <div id="historyList" class="history-list panel"><div class="empty-state"><span class="empty-icon">▤</span><strong>Riwayat masih kosong</strong><p>Sesi latihan pertamamu akan tercatat di sini.</p></div></div>
+      </section>
+      <footer class="footer">GYM TRACKER <span>•</span> BUILD YOUR CONSISTENCY</footer>
+    </main>
+  </div>
+</body>
+</html>
